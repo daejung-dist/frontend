@@ -79,6 +79,10 @@ function AdminMenu() {
 				주문관리
 			</NavLink>
 			<Divider />
+			<NavLink className="font-bold text-brand-sun hover:underline" to="/admin/hongges">
+				상품관리
+			</NavLink>
+			<Divider />
 		</>
 	)
 }
