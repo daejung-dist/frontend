@@ -1,7 +1,10 @@
 import { createBrowserRouter, Navigate } from 'react-router'
 
 import MainLayout from '@/app/layouts/MainLayout'
+import AdminRoute from '@/features/auth/components/AdminRoute'
 import ProtectedRoute from '@/features/auth/components/ProtectedRoute'
+import AdminOrderDetailPage from '@/pages/admin/orders/AdminOrderDetailPage'
+import AdminOrderListPage from '@/pages/admin/orders/AdminOrderListPage'
 import AboutPage from '@/pages/about/AboutPage'
 import CartPage from '@/pages/cart/CartPage'
 import CheckoutPage from '@/pages/checkout/CheckoutPage'
@@ -58,6 +61,19 @@ const router = createBrowserRouter([
 			{
 				path: '/signup',
 				element: <SignupPage />,
+			},
+			{
+				element: <AdminRoute />,
+				children: [
+					{
+						path: '/admin/orders',
+						element: <AdminOrderListPage />,
+					},
+					{
+						path: '/admin/orders/:orderNumber',
+						element: <AdminOrderDetailPage />,
+					},
+				],
 			},
 			{
 				element: <ProtectedRoute />,
