@@ -9,6 +9,7 @@ import HomePage from '@/pages/home/HomePage'
 import LoginPage from '@/pages/login/LoginPage'
 import AddressPage from '@/pages/mypage/addresses/AddressPage'
 import MyPageLayout from '@/pages/mypage/MyPageLayout'
+import OrderDetailPage from '@/pages/mypage/orders/OrderDetailPage'
 import OrderListPage from '@/pages/mypage/orders/OrderListPage'
 import OrderCompletePage from '@/pages/order-complete/OrderCompletePage'
 import ProfilePage from '@/pages/mypage/profile/ProfilePage'
@@ -72,6 +73,10 @@ const router = createBrowserRouter([
 							{
 								path: 'orders',
 								element: <OrderListPage />,
+							},
+							{
+								path: 'orders/:orderNumber',
+								element: <OrderDetailPage />,
 							},
 							{
 								path: 'profile',
