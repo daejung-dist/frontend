@@ -77,7 +77,7 @@ function WithdrawPage() {
 			<div className="mt-4 border border-[#d5dfe3]">
 				<ul className="list-disc bg-[#f8f8f6] py-6 pr-6 pl-10 text-sm leading-7 text-[#49545a] max-[520px]:py-5 max-[520px]:pr-4 max-[520px]:pl-8">
 					<li className="font-bold text-black">
-						회원 탈퇴 시 주문, 장바구니, 마이페이지 등 대정유통 회원 전용 서비스를 이용할 수 없습니다.
+						회원 탈퇴 시 주문, 마이페이지 등 대정유통 회원 전용 서비스를 이용할 수 없습니다.
 					</li>
 					{notices.map((notice) => (
 						<li key={notice}>{notice}</li>
