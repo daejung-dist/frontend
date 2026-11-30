@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router'
 
 import type { Hongge } from '@/features/hongge/types'
+import { MAX_ORDER_QUANTITY } from '@/features/order/constants'
 
 interface PurchasePanelProps {
 	hongge: Hongge
@@ -12,9 +13,11 @@ function PurchasePanel({ hongge }: PurchasePanelProps) {
 	const navigate = useNavigate()
 	const [count, setCount] = useState(1)
 	const soldOut = hongge.quantity <= 0
+	// 한 번에 주문할 수 있는 수량은 재고와 주문 한도(99개) 중 작은 값까지다
+	const maxCount = Math.min(hongge.quantity, MAX_ORDER_QUANTITY)
 
 	const changeCount = (next: number) => {
-		setCount(Math.min(Math.max(next, 1), hongge.quantity))
+		setCount(Math.min(Math.max(next, 1), maxCount))
 	}
 
 	return (
@@ -38,7 +41,7 @@ function PurchasePanel({ hongge }: PurchasePanelProps) {
 						className="flex size-8 items-center justify-center disabled:opacity-40"
 						type="button"
 						aria-label="수량 증가"
-						disabled={soldOut || count >= hongge.quantity}
+						disabled={soldOut || count >= maxCount}
 						onClick={() => changeCount(count + 1)}
 					>
 						<Plus aria-hidden="true" size={14} />
@@ -66,7 +69,7 @@ function PurchasePanel({ hongge }: PurchasePanelProps) {
 					className="border-2 border-brand-crab bg-brand-crab px-4 py-3 text-sm font-bold text-white hover:bg-brand-crab-dark disabled:border-[#b8c2c6] disabled:bg-[#b8c2c6]"
 					type="button"
 					disabled={soldOut}
-					onClick={() => navigate('/checkout')}
+					onClick={() => navigate(`/checkout?honggeId=${hongge.id}&quantity=${count}`)}
 				>
 					{soldOut ? '품절' : '구매하기'}
 				</button>
