@@ -7,7 +7,6 @@ import AdminHonggeListPage from '@/pages/admin/hongges/AdminHonggeListPage'
 import AdminOrderDetailPage from '@/pages/admin/orders/AdminOrderDetailPage'
 import AdminOrderListPage from '@/pages/admin/orders/AdminOrderListPage'
 import AboutPage from '@/pages/about/AboutPage'
-import CartPage from '@/pages/cart/CartPage'
 import CheckoutPage from '@/pages/checkout/CheckoutPage'
 import HomePage from '@/pages/home/HomePage'
 import LoginPage from '@/pages/login/LoginPage'
@@ -120,10 +119,6 @@ const router = createBrowserRouter([
 					{
 						path: '/support/:id/edit',
 						element: <SupportEditPage />,
-					},
-					{
-						path: '/cart',
-						element: <CartPage />,
 					},
 					{
 						path: '/checkout',

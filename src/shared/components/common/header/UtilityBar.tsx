@@ -101,10 +101,6 @@ function UtilityBar() {
 					<NavLink className="hover:text-brand-sun" to="/mypage">
 						마이페이지
 					</NavLink>
-					<Divider />
-					<NavLink className="hover:text-brand-sun" to="/cart">
-						장바구니
-					</NavLink>
 				</div>
 			</div>
 		</div>

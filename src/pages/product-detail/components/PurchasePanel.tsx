@@ -56,24 +56,14 @@ function PurchasePanel({ hongge }: PurchasePanelProps) {
 				</strong>
 			</div>
 
-			<div className="grid grid-cols-2 gap-2">
-				<button
-					className="border-2 border-brand-ocean-deep bg-white px-4 py-3 text-sm font-bold text-brand-ocean-deep disabled:border-[#b8c2c6] disabled:text-[#9da9ad]"
-					type="button"
-					disabled={soldOut}
-					onClick={() => navigate('/cart')}
-				>
-					장바구니
-				</button>
-				<button
-					className="border-2 border-brand-crab bg-brand-crab px-4 py-3 text-sm font-bold text-white hover:bg-brand-crab-dark disabled:border-[#b8c2c6] disabled:bg-[#b8c2c6]"
-					type="button"
-					disabled={soldOut}
-					onClick={() => navigate(`/checkout?honggeId=${hongge.id}&quantity=${count}`)}
-				>
-					{soldOut ? '품절' : '구매하기'}
-				</button>
-			</div>
+			<button
+				className="w-full border-2 border-brand-crab bg-brand-crab px-4 py-3 text-sm font-bold text-white hover:bg-brand-crab-dark disabled:border-[#b8c2c6] disabled:bg-[#b8c2c6]"
+				type="button"
+				disabled={soldOut}
+				onClick={() => navigate(`/checkout?honggeId=${hongge.id}&quantity=${count}`)}
+			>
+				{soldOut ? '품절' : '구매하기'}
+			</button>
 		</div>
 	)
 }

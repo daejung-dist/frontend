@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /mypage
-Disallow: /cart
 Disallow: /checkout
 
 Sitemap: https://www.daejung.shop/sitemap.xml
