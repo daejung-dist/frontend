@@ -10,6 +10,7 @@ import LoginPage from '@/pages/login/LoginPage'
 import AddressPage from '@/pages/mypage/addresses/AddressPage'
 import MyPageLayout from '@/pages/mypage/MyPageLayout'
 import OrderListPage from '@/pages/mypage/orders/OrderListPage'
+import OrderCompletePage from '@/pages/order-complete/OrderCompletePage'
 import ProfilePage from '@/pages/mypage/profile/ProfilePage'
 import WithdrawPage from '@/pages/mypage/withdraw/WithdrawPage'
 import ProductListPage from '@/pages/product-list/ProductListPage'
@@ -101,6 +102,10 @@ const router = createBrowserRouter([
 					{
 						path: '/checkout',
 						element: <CheckoutPage />,
+					},
+					{
+						path: '/orders/:orderNumber/complete',
+						element: <OrderCompletePage />,
 					},
 				],
 			},

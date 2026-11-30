@@ -27,3 +27,8 @@ export function parseOrderQuery(searchParams: URLSearchParams) {
 export function formatPrice(amount: number) {
 	return `${amount.toLocaleString()}원`
 }
+
+// 서버 시간은 시간대 없는 문자열(2026-11-27T14:03:00)로 오므로 문자열을 잘라 그대로 보여 준다
+export function formatOrderDateTime(value: string) {
+	return `${value.slice(0, 10).replaceAll('-', '.')} ${value.slice(11, 16)}`
+}
