@@ -68,6 +68,21 @@ function AuthMenu() {
 	)
 }
 
+// 관리자에게만 보이는 바로가기. 메뉴를 숨겨도 권한은 서버가 따로 검사한다
+function AdminMenu() {
+	const isAdmin = useAuthStore((state) => state.user?.role === 'ADMIN')
+	if (!isAdmin) return null
+
+	return (
+		<>
+			<NavLink className="font-bold text-brand-sun hover:underline" to="/admin/orders">
+				주문관리
+			</NavLink>
+			<Divider />
+		</>
+	)
+}
+
 function UtilityBar() {
 	return (
 		<div className="h-7 border-y border-border-strong bg-brand-ocean text-[11px] text-white max-[700px]:h-auto">
@@ -78,6 +93,7 @@ function UtilityBar() {
 				<div className="flex items-center gap-1.5 text-[10px]">
 					<AuthMenu />
 					<Divider />
+					<AdminMenu />
 					<NavLink className="hover:text-brand-sun" to="/mypage">
 						마이페이지
 					</NavLink>
